@@ -1,0 +1,1417 @@
+/* ==========================================================================
+   O MENU DE NATAL — Página de Vendas Editorial (Mobile-First, Zero Bloat)
+   Paleta: Verde-escuro (#143328), Dourado subtil (#C49A4B), Creme (#FAF7F1),
+   Apontamento natalício discreto (#8E2929)
+   ========================================================================== */
+
+:root {
+  --forest-950: #0D221B;
+  --forest-900: #143328;
+  --forest-800: #1C4537;
+  --forest-100: #EBF2EE;
+  --gold-600: #A57C32;
+  --gold-500: #C49A4B;
+  --gold-400: #DFC283;
+  --gold-100: #F8F1E1;
+  --cranberry: #8E2929;
+  --cream: #FAF7F1;
+  --sand: #F2ECE0;
+  --white: #FFFFFF;
+  --ink: #1F2422;
+  --ink-soft: #4F5754;
+  --border: #E5DEC9;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow-soft: 0 12px 32px rgba(13, 34, 27, 0.08);
+  --shadow-book: 0 24px 52px rgba(0, 0, 0, 0.42), 0 6px 16px rgba(0, 0, 0, 0.22);
+  --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --max-w: 1120px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--cream);
+  overflow-x: hidden;
+  /* Espaço extra em telemóveis para a barra fixa nunca tapar o rodapé */
+  padding-bottom: 78px;
+}
+
+@media (min-width: 900px) {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.75rem 0;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0 0 1rem 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 2rem;
+  }
+}
+
+/* ==========================================================================
+   CABEÇALHO MINIMALISTA
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(13, 34, 27, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(223, 194, 131, 0.18);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--white);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-400);
+  flex-shrink: 0;
+}
+
+.header-nav {
+  display: none;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.header-nav a {
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.header-nav a:hover,
+.header-nav a:focus-visible {
+  color: var(--gold-400);
+}
+
+.header-phone {
+  font-size: 0.82rem;
+  color: var(--gold-400);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+@media (min-width: 900px) {
+  .header-nav {
+    display: flex;
+  }
+}
+
+/* ==========================================================================
+   COMPONENTES COMUNS (ETIQUETAS, DIVISORES, BOTÕES CTA)
+   ========================================================================== */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+  margin-bottom: 0.75rem;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 1.5px;
+  background: var(--gold-500);
+}
+
+.eyebrow--light {
+  color: var(--gold-400);
+}
+
+.eyebrow--light::before {
+  background: var(--gold-400);
+}
+
+.section-header {
+  max-width: 720px;
+  margin-bottom: 2.25rem;
+}
+
+.section-header--center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.section-header--center .eyebrow {
+  justify-content: center;
+}
+
+.section-header--center .eyebrow::after {
+  content: "";
+  width: 18px;
+  height: 1.5px;
+  background: var(--gold-500);
+}
+
+.section-title {
+  font-size: clamp(1.65rem, 4.8vw, 2.55rem);
+  color: var(--forest-900);
+  margin-bottom: 0.9rem;
+}
+
+.section-title--light {
+  color: var(--white);
+}
+
+.section-lead {
+  font-size: clamp(1rem, 2.2vw, 1.12rem);
+  color: var(--ink-soft);
+}
+
+.section-lead--light {
+  color: rgba(244, 239, 229, 0.88);
+}
+
+.section-pad {
+  padding: 4rem 0;
+  scroll-margin-top: 66px;
+}
+
+section[id] {
+  scroll-margin-top: 66px;
+}
+
+@media (min-width: 768px) {
+  .section-pad {
+    padding: 5.5rem 0;
+  }
+}
+
+/* BOTÃO CTA PRINCIPAL WHATSAPP */
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  max-width: 420px;
+  min-height: 52px;
+  padding: 0.88rem 1.2rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  text-align: center;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-cta:focus-visible {
+  outline: 3px solid var(--gold-400);
+  outline-offset: 3px;
+}
+
+.btn-cta svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Botão dourado luminoso em fundos verde-escuro */
+.btn-cta--gold {
+  background: linear-gradient(135deg, #D5AA57 0%, #C1923D 100%);
+  color: var(--forest-950);
+  box-shadow: 0 10px 26px rgba(196, 154, 75, 0.34);
+}
+
+.btn-cta--gold:hover {
+  background: linear-gradient(135deg, #E2BA6C 0%, #CFA14C 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(196, 154, 75, 0.42);
+}
+
+/* Botão verde-escuro elegante em fundos claros */
+.btn-cta--forest {
+  background: var(--forest-900);
+  color: var(--white);
+  border-color: rgba(223, 194, 131, 0.35);
+  box-shadow: 0 10px 24px rgba(20, 51, 40, 0.22);
+}
+
+.btn-cta--forest:hover {
+  background: var(--forest-800);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(20, 51, 40, 0.3);
+}
+
+.btn-cta--forest svg {
+  color: var(--gold-400);
+}
+
+.cta-block {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.cta-note {
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.cta-note--light {
+  color: rgba(235, 242, 238, 0.78);
+}
+
+@media (min-width: 640px) {
+  .btn-cta {
+    width: auto;
+    min-width: 290px;
+    padding: 1rem 2rem;
+  }
+}
+
+/* MOLDURA 3D EDITORIAL DA CAPA DO EBOOK */
+.book-stage {
+  position: relative;
+  display: inline-block;
+  margin: 0 auto;
+}
+
+.book-frame {
+  position: relative;
+  width: min(268px, 76vw);
+  border-radius: 6px 14px 14px 6px;
+  overflow: hidden;
+  box-shadow: var(--shadow-book);
+  border: 1px solid rgba(223, 194, 131, 0.36);
+  background: var(--forest-950);
+  transition: transform 0.35s ease;
+}
+
+.book-frame::before {
+  /* Efeito subtil de lombada editorial à esquerda */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.36) 0%,
+    rgba(255, 255, 255, 0.16) 45%,
+    rgba(0, 0, 0, 0.12) 78%,
+    transparent 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+.book-frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 560 / 928;
+  object-fit: cover;
+}
+
+.book-pill {
+  position: absolute;
+  bottom: -14px;
+  right: -10px;
+  background: var(--white);
+  color: var(--forest-900);
+  border: 1.5px solid var(--gold-400);
+  border-radius: 999px;
+  padding: 0.42rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  z-index: 3;
+}
+
+.book-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cranberry);
+}
+
+/* ==========================================================================
+   SECÇÃO 1 — HERO
+   ========================================================================== */
+.hero {
+  background:
+    radial-gradient(circle at 82% 24%, rgba(196, 154, 75, 0.16) 0%, transparent 50%),
+    linear-gradient(155deg, #0D221B 0%, #143328 58%, #1A4234 100%);
+  color: var(--white);
+  padding: 2.75rem 0 4rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold-500), transparent);
+  opacity: 0.65;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-copy {
+  text-align: left;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(223, 194, 131, 0.12);
+  border: 1px solid rgba(223, 194, 131, 0.32);
+  color: var(--gold-400);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1.1rem;
+}
+
+.hero-kicker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cranberry);
+  box-shadow: 0 0 0 2px rgba(223, 194, 131, 0.5);
+}
+
+.hero-title {
+  font-size: clamp(2rem, 6.4vw, 3.3rem);
+  line-height: 1.12;
+  color: var(--white);
+  margin-bottom: 1.15rem;
+}
+
+.hero-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.08rem, 2.8vw, 1.32rem);
+  line-height: 1.5;
+  color: #F4EDE0;
+  margin-bottom: 1rem;
+}
+
+.hero-desc {
+  font-size: 1rem;
+  color: rgba(235, 242, 238, 0.86);
+  max-width: 560px;
+  margin-bottom: 1.75rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  margin-top: 1.4rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(223, 194, 131, 0.2);
+  font-size: 0.86rem;
+  color: rgba(244, 237, 224, 0.9);
+}
+
+.hero-highlights span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hero-highlights svg {
+  width: 15px;
+  height: 15px;
+  color: var(--gold-400);
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    padding: 4.5rem 0 5.5rem 0;
+  }
+  .hero-grid {
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 3.5rem;
+  }
+  .book-frame {
+    width: 315px;
+  }
+}
+
+/* ==========================================================================
+   SECÇÃO 2 — IDENTIFICAÇÃO DO PROBLEMA
+   ========================================================================== */
+.section-problem {
+  background: var(--white);
+}
+
+.pain-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.95rem;
+  margin-bottom: 2.25rem;
+}
+
+.pain-card {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--cranberry);
+  border-radius: var(--radius-sm);
+  padding: 1.15rem 1.2rem;
+}
+
+.pain-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(142, 41, 41, 0.09);
+  color: var(--cranberry);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.pain-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.pain-card h3 {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--forest-900);
+  margin-bottom: 0.25rem;
+}
+
+.pain-card p {
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.manifesto-quote {
+  background: var(--forest-900);
+  color: var(--white);
+  border-radius: var(--radius-md);
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  position: relative;
+  border: 1px solid rgba(223, 194, 131, 0.35);
+}
+
+.manifesto-quote p {
+  font-family: var(--font-serif);
+  font-size: clamp(1.22rem, 3.2vw, 1.65rem);
+  line-height: 1.38;
+  color: var(--gold-100);
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .pain-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.15rem;
+  }
+  .pain-card:last-child {
+    grid-column: 1 / -1;
+    max-width: 640px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .manifesto-quote {
+    padding: 2.25rem 3rem;
+  }
+}
+
+/* ==========================================================================
+   SECÇÃO 3 — APRESENTAÇÃO DO EBOOK
+   ========================================================================== */
+.section-ebook {
+  background: var(--cream);
+}
+
+.ebook-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.ebook-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.ebook-visual .book-frame {
+  width: min(250px, 70vw);
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 1.75rem 0;
+}
+
+.stat-box {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold-500);
+  border-radius: var(--radius-sm);
+  padding: 1rem 0.65rem;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.stat-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 4.5vw, 2.25rem);
+  font-weight: 700;
+  color: var(--forest-900);
+  line-height: 1.1;
+}
+
+.stat-lbl {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-top: 0.3rem;
+  line-height: 1.3;
+}
+
+@media (min-width: 900px) {
+  .ebook-grid {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 3.5rem;
+  }
+  .ebook-visual .book-frame {
+    width: 285px;
+  }
+}
+
+/* ==========================================================================
+   SECÇÃO 4 — O QUE VAI ENCONTRAR (5 CATEGORIAS REAIS)
+   ========================================================================== */
+.section-categories {
+  background: var(--white);
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+}
+
+.cat-card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(13, 34, 27, 0.12);
+}
+
+.cat-img-wrap {
+  position: relative;
+  overflow: hidden;
+  background: var(--sand);
+}
+
+.cat-img-wrap img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.cat-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(20, 51, 40, 0.9);
+  color: var(--gold-400);
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(223, 194, 131, 0.35);
+}
+
+.cat-body {
+  padding: 1.25rem 1.3rem 1.4rem 1.3rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.cat-body h3 {
+  font-size: 1.25rem;
+  color: var(--forest-900);
+  margin-bottom: 0.5rem;
+}
+
+.cat-body p {
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.85rem;
+}
+
+.cat-examples {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.84rem;
+  color: var(--forest-900);
+  line-height: 1.5;
+}
+
+.cat-examples strong {
+  color: var(--gold-600);
+  font-weight: 700;
+}
+
+@media (min-width: 680px) {
+  .cat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cat-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .cat-card {
+    grid-column: span 2;
+  }
+  .cat-card:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+  .cat-card:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+}
+
+/* ==========================================================================
+   SECÇÃO 5 — BENEFÍCIOS
+   ========================================================================== */
+.section-benefits {
+  background: var(--cream);
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.benefit-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.2rem 1.25rem;
+  display: flex;
+  gap: 0.95rem;
+  align-items: flex-start;
+  box-shadow: 0 6px 18px rgba(13, 34, 27, 0.04);
+}
+
+.benefit-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--forest-100);
+  color: var(--forest-900);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.benefit-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.benefit-item h3 {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--forest-900);
+  margin-bottom: 0.25rem;
+}
+
+.benefit-item p {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.15rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .benefits-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .benefit-item:last-child {
+    grid-column: 1 / -1;
+    max-width: 560px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   SECÇÃO 6 — TRÊS MENUS, DIFERENTES ORÇAMENTOS
+   ========================================================================== */
+.section-menus {
+  background: var(--white);
+}
+
+.menus-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+}
+
+.menu-card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.65rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: var(--shadow-soft);
+}
+
+.menu-card--featured {
+  background: var(--forest-900);
+  color: var(--white);
+  border: 1.5px solid var(--gold-500);
+  box-shadow: 0 18px 40px rgba(13, 34, 27, 0.2);
+}
+
+.menu-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.26rem 0.7rem;
+  border-radius: 999px;
+  background: var(--forest-100);
+  color: var(--forest-900);
+  margin-bottom: 0.9rem;
+}
+
+.menu-card--featured .menu-tag {
+  background: rgba(223, 194, 131, 0.18);
+  color: var(--gold-400);
+  border: 1px solid rgba(223, 194, 131, 0.4);
+}
+
+.menu-card h3 {
+  font-size: 1.45rem;
+  color: var(--forest-900);
+  margin-bottom: 0.35rem;
+}
+
+.menu-card--featured h3 {
+  color: var(--white);
+}
+
+.menu-people {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gold-600);
+  margin-bottom: 1.1rem;
+}
+
+.menu-card--featured .menu-people {
+  color: var(--gold-400);
+}
+
+.menu-cost-box {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.95rem 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.menu-card--featured .menu-cost-box {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(223, 194, 131, 0.26);
+}
+
+.menu-cost-label {
+  display: block;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.menu-card--featured .menu-cost-label {
+  color: rgba(235, 242, 238, 0.78);
+}
+
+.menu-cost-value {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--forest-900);
+  line-height: 1.2;
+  margin-top: 0.15rem;
+}
+
+.menu-card--featured .menu-cost-value {
+  color: var(--gold-400);
+}
+
+.menu-cost-sub {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin-top: 0.15rem;
+}
+
+.menu-card--featured .menu-cost-sub {
+  color: rgba(244, 237, 224, 0.8);
+}
+
+.menu-desc {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  margin-bottom: 1rem;
+}
+
+.menu-card--featured .menu-desc {
+  color: rgba(244, 237, 224, 0.9);
+}
+
+.menu-highlights {
+  list-style: none;
+  padding: 0.9rem 0 0 0;
+  margin: auto 0 0 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.86rem;
+}
+
+.menu-card--featured .menu-highlights {
+  border-top-color: rgba(223, 194, 131, 0.22);
+}
+
+.menu-highlights li {
+  padding: 0.28rem 0 0.28rem 1.25rem;
+  position: relative;
+}
+
+.menu-highlights li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--gold-600);
+  font-weight: 700;
+}
+
+.menu-card--featured .menu-highlights li::before {
+  color: var(--gold-400);
+}
+
+.menus-disclaimer {
+  margin: 1.5rem auto 0 auto;
+  max-width: 780px;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1.1rem;
+}
+
+@media (min-width: 900px) {
+  .menus-grid {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+  }
+}
+
+/* ==========================================================================
+   SECÇÃO 7 — LIGAÇÃO EMOCIONAL
+   ========================================================================== */
+.section-emotional {
+  background:
+    radial-gradient(circle at 18% 80%, rgba(196, 154, 75, 0.14) 0%, transparent 45%),
+    linear-gradient(155deg, #102920 0%, #16382C 100%);
+  color: var(--white);
+}
+
+.emotional-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.emotional-photo {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1.5px solid rgba(223, 194, 131, 0.35);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32);
+}
+
+.emotional-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.emotional-copy p {
+  font-size: 1.05rem;
+  line-height: 1.72;
+  color: rgba(244, 237, 224, 0.92);
+}
+
+.emotional-emphasis {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--gold-400);
+  margin: 1.15rem 0;
+}
+
+@media (min-width: 900px) {
+  .emotional-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3.5rem;
+  }
+}
+
+/* ==========================================================================
+   SECÇÃO 8 — PARA QUEM É ESTE EBOOK?
+   ========================================================================== */
+.section-audience {
+  background: var(--cream);
+}
+
+.audience-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 780px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.audience-list li {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.05rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink);
+  box-shadow: 0 4px 14px rgba(13, 34, 27, 0.04);
+}
+
+.audience-check {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--forest-900);
+  color: var(--gold-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   SECÇÃO 9 — PERGUNTAS FREQUENTES (ACORDEÃO ACESSÍVEL)
+   ========================================================================== */
+.section-faq {
+  background: var(--white);
+}
+
+.faq-list {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.faq-item {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.faq-item[open] {
+  border-color: var(--gold-500);
+  background: var(--white);
+  box-shadow: 0 8px 22px rgba(13, 34, 27, 0.06);
+}
+
+.faq-q {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.15rem 1.25rem;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--forest-900);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  user-select: none;
+}
+
+.faq-q::-webkit-details-marker {
+  display: none;
+}
+
+.faq-q:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: -2px;
+}
+
+.faq-chevron {
+  width: 22px;
+  height: 22px;
+  color: var(--gold-600);
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-a {
+  padding: 0 1.25rem 1.2rem 1.25rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  line-height: 1.65;
+  border-top: 1px solid rgba(229, 222, 201, 0.6);
+  padding-top: 0.9rem;
+}
+
+.faq-a p:last-child {
+  margin-bottom: 0;
+}
+
+.faq-wa-link {
+  color: var(--forest-900);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--gold-500);
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   SECÇÃO 10 — CTA FINAL
+   ========================================================================== */
+.section-final {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(196, 154, 75, 0.18) 0%, transparent 55%),
+    linear-gradient(160deg, #0D221B 0%, #143328 100%);
+  color: var(--white);
+}
+
+.final-box {
+  border: 1px solid rgba(223, 194, 131, 0.34);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem 1.35rem;
+  background: rgba(255, 255, 255, 0.03);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+  text-align: center;
+}
+
+.final-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.final-visual .book-frame {
+  width: min(220px, 64vw);
+}
+
+.final-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.final-copy p {
+  max-width: 520px;
+  color: rgba(244, 237, 224, 0.9);
+  font-size: 1.04rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .final-box {
+    grid-template-columns: 0.72fr 1.28fr;
+    padding: 3.25rem 3.5rem;
+    text-align: left;
+  }
+  .final-copy {
+    align-items: flex-start;
+  }
+  .final-visual .book-frame {
+    width: 240px;
+  }
+}
+
+/* ==========================================================================
+   RODAPÉ
+   ========================================================================== */
+.site-footer {
+  background: #091813;
+  color: rgba(235, 242, 238, 0.72);
+  padding: 2.25rem 0;
+  font-size: 0.86rem;
+  border-top: 1px solid rgba(223, 194, 131, 0.16);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  text-align: center;
+}
+
+.footer-brand {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.04em;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.35rem;
+}
+
+.footer-links a:hover {
+  color: var(--gold-400);
+}
+
+@media (min-width: 768px) {
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+/* ==========================================================================
+   BARRA FIXA DISCRETA NO TELEMÓVEL (CTA #7)
+   ========================================================================== */
+.mobile-sticky-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  background: rgba(13, 34, 27, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(223, 194, 131, 0.35);
+  padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px)) 1rem;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.25);
+  transform: translateY(105%);
+  transition: transform 0.26s ease;
+}
+
+.mobile-sticky-bar.is-visible {
+  transform: translateY(0);
+}
+
+.mobile-sticky-bar .btn-cta {
+  width: 100%;
+  max-width: none;
+  min-height: 46px;
+  padding: 0.72rem 1.25rem;
+  font-size: 0.88rem;
+  box-shadow: none;
+}
+
+@media (min-width: 900px) {
+  .mobile-sticky-bar {
+    display: none;
+  }
+}
+
+/* Animação discreta opcional respeitando preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
