@@ -44,7 +44,17 @@ for (const file of fs.readdirSync(imgSrcDir)) {
 // Minify CSS, JS, HTML
 const cssRaw = fs.readFileSync(path.join(rootDir, "assets", "css", "styles.css"), "utf8");
 const jsRaw = fs.readFileSync(path.join(rootDir, "assets", "js", "main.js"), "utf8");
-const htmlRaw = fs.readFileSync(path.join(rootDir, "index.html"), "utf8");
+let htmlRaw = fs.readFileSync(path.join(rootDir, "index.html"), "utf8");
+
+// Se estiver a fazer build na Vercel, actualiza automaticamente os URLs Open Graph para o domínio real da Vercel
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+if (vercelHost) {
+  const siteUrl = `https://${vercelHost.replace(/^https?:\/\//, "").replace(/\/$/, "")}`;
+  htmlRaw = htmlRaw.replaceAll(
+    "https://ivanio-charle.github.io/Landing-Page-Ebook-culinaria-",
+    siteUrl
+  );
+}
 
 const cssMin = minifyCss(cssRaw);
 const jsMin = minifyJs(jsRaw);
