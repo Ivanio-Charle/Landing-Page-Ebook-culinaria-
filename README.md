@@ -1,6 +1,6 @@
 # O Menu de Natal — Página de Vendas
 
-Página de vendas leve, moderna, responsiva e optimizada para telemóveis do ebook **O Menu de Natal — Receitas para uma celebração inesquecível.**, com conversão directa para o WhatsApp (`+258 87 875 7547`).
+Página de vendas leve, moderna, responsiva e optimizada para telemóveis do ebook **O Menu de Natal — Receitas para uma celebração inesquecível.**, com conversão directa para o WhatsApp (`+258 83 508 0504`).
 
 ## Arquitectura e Desempenho
 

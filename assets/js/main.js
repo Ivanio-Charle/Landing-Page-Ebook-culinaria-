@@ -55,4 +55,21 @@
     stickyBar.classList.add("is-visible");
     stickyBar.setAttribute("aria-hidden", "false");
   }
+
+  // 3. Meta Pixel: rastrear cliques nos botões e links de WhatsApp com o evento padrão Contact
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    var link = target && target.closest
+      ? target.closest('a[href*="wa.me/"], a[href*="api.whatsapp.com"]')
+      : null;
+    if (!link) return;
+
+    if (typeof window.fbq === "function") {
+      try {
+        window.fbq("track", "Contact");
+      } catch (err) {
+        // Ignora silenciosamente caso o pixel esteja indisponível ou bloqueado
+      }
+    }
+  });
 })();
